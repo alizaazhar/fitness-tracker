@@ -1,0 +1,42 @@
+/* ===== 3D depth layer: fixed scene, glass cards, video bands, curtain, scroll bar ===== */
+.scene-bg { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.navbar { position: fixed; z-index: 50; }
+footer { position: relative; }
+.site-main { overflow-x: clip; }
+
+/* sections let the 3D scene show through */
+.section[style*='bg-2'] { background: color-mix(in srgb, var(--bg-2) 70%, transparent) !important; backdrop-filter: blur(8px); }
+footer { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+
+/* glass + depth */
+.card { background: linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 70%, transparent), color-mix(in srgb, var(--surface) 80%, transparent)); backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, #fff 9%, var(--border)); box-shadow: 0 24px 50px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06); transition: transform .35s, box-shadow .35s, border-color .35s; }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: 0 34px 60px -26px rgba(0,0,0,.8), 0 0 40px -18px var(--accent); }
+.btn-primary { box-shadow: 0 10px 28px -10px var(--accent), inset 0 -3px 0 rgba(0,0,0,.18); }
+.btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+
+/* hero: video darkened so the dumbbell pops */
+.hero { background: transparent; }
+.hero-overlay { background: linear-gradient(90deg, rgba(10,12,16,.92) 0%, rgba(10,12,16,.55) 55%, rgba(10,12,16,.25) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 30%) !important; }
+.hero-video { z-index: -1 !important; }
+.hero-canvas { min-height: 380px; }
+.video-fallback { background: radial-gradient(circle at 70% 30%, #1d2b12, transparent 55%), linear-gradient(135deg, #0a0c10, #121a24); }
+
+/* video band */
+.video-band { position: relative; overflow: hidden; padding: 120px 0; isolation: isolate; }
+.vb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.vb-overlay { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at center, rgba(10,12,16,.55), rgba(10,12,16,.88)); }
+.vb-stats strong { display: block; font-family: var(--font-head); font-size: 2.2rem; color: var(--accent); }
+.vb-stats span { color: #c4ccd8; font-size: .9rem; }
+.video-band .eyebrow { color: var(--accent); }
+
+/* curtain page-transition */
+.curtain { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; perspective: 900px; }
+.curtain > span { flex: 1; background: linear-gradient(180deg, #0d1118, #141c10); border-inline: 1px solid rgba(182,242,63,.12); transform-origin: bottom; }
+.curtain > span:nth-child(odd) { background: linear-gradient(180deg, #10151d, #0a0c10); }
+.curtain-mark { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.6rem, 4vw, 3rem); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 40px var(--accent); }
+
+/* scroll progress */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; z-index: 100; }
+
+@media (max-width: 760px) { .video-band { padding: 80px 0; } .vb-stats { gap: 24px !important; } .hero-canvas { min-height: 220px; } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
